@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "NullVault"
+rootProject.name = "VisePass"
 
 include(":app", ":security", ":data", ":autofill")

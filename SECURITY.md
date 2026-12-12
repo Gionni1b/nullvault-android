@@ -13,15 +13,15 @@ Security fixes are applied to the latest release on the `main` branch.
 
 ## Verifiable Security Invariants
 
-NullVault is designed so its core isolation guarantees can be audited directly from source and build artifacts:
+VisePass is designed so its core isolation guarantees can be audited directly from source and build artifacts:
 
 * **Zero Network & External Storage Permissions:** The merged release manifest declares no `INTERNET`, `ACCESS_NETWORK_STATE`, `READ_EXTERNAL_STORAGE`, or `MANAGE_EXTERNAL_STORAGE` permissions.
 * **Backup & Cleartext Isolation:** `android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, and explicit `backup_rules.xml` / `data_extraction_rules.xml` exclusions block ADB and cloud extraction of Room and DataStore files.
 * **Key Hierarchy & Domain Separation:**
   * Per-entry credentials (`VaultEntryPayload`) are encrypted with **AES-256-GCM** using a random 256-bit `VaultKey` and entry-ID AAD.
-  * Master-password wrapping derives a KEK via **Argon2id** (`64 MiB`, `t=3`, `p=1`) with AAD `nullvault:vault-key:master:v2`.
-  * Biometric wrapping uses a `BIOMETRIC_STRONG` AES-256 key (`StrongBox` with `TEE` fallback) invalidated on biometric enrollment changes, bound to AAD `nullvault:vault-key:bio:v2`.
-* **Header Integrity & Fail-Safe Defaults:** Security metadata in `VaultHeaderStore` is authenticated with an `AndroidKeyStore` **HMAC-SHA256** key (`keyguard_header_hmac_v1`). Any verification failure forces strict defaults (`autoLock = 0s`, `clipboard = 15s`, biometrics disabled) until a valid Master Password decryption succeeds.
+  * Master-password wrapping derives a KEK via **Argon2id** (`64 MiB`, `t=3`, `p=1`) with AAD `visepass:vault-key:master:v2`.
+  * Biometric wrapping uses a `BIOMETRIC_STRONG` AES-256 key (`StrongBox` with `TEE` fallback) invalidated on biometric enrollment changes, bound to AAD `visepass:vault-key:bio:v2`.
+* **Header Integrity & Fail-Safe Defaults:** Security metadata in `VaultHeaderStore` is authenticated with an `AndroidKeyStore` **HMAC-SHA256** key (`visepass_header_hmac_v1`). Any verification failure forces strict defaults (`autoLock = 0s`, `clipboard = 15s`, biometrics disabled) until a valid Master Password decryption succeeds.
 * **UI Surface Hardening:** `FLAG_SECURE` and `filterTouchesWhenObscured = true` are enforced across `MainActivity`, `AutofillUnlockActivity`, dialogs, and bottom sheets.
 
 ---

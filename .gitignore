@@ -35,3 +35,5 @@ local.properties
 
 # AI workspace artifacts
 .aistudio/
+metadata.json
+public/

@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="autofill_service_name">NullVault Autofill</string>
+    <string name="autofill_service_name">VisePass Autofill</string>
 </resources>

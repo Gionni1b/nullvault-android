@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="NullVault Social Preview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="VisePass Social Preview">
   <defs>
-    <style>
-      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
-    </style>
     <radialGradient id="og-glow" cx="82%" cy="32%" r="60%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.18" />
       <stop offset="55%" stop-color="#10B981" stop-opacity="0.05" />
@@ -34,22 +30,22 @@
   </g>
 
   <!-- Title & Tagline -->
-  <text x="112" y="308" class="sans" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#F8FAFC">NullVault</text>
-  <text x="112" y="358" class="sans" font-size="23" font-weight="400" fill="#94A3B8">Offline-first Android password manager with zero network permissions.</text>
+  <text x="112" y="308" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#F8FAFC">VisePass</text>
+  <text x="112" y="358" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#94A3B8">Offline-first Android password manager with zero network permissions.</text>
 
   <!-- Spec Pills -->
   <g transform="translate(112, 412)">
     <!-- Pill 1 -->
     <rect x="0" y="0" width="186" height="44" rx="22" fill="#064E3B" stroke="#10B981" stroke-width="1.2" />
     <circle cx="24" cy="22" r="5" fill="#10B981" />
-    <text x="39" y="27" class="sans" font-size="15" font-weight="600" fill="#A7F3D0">Zero Network</text>
+    <text x="39" y="27" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#A7F3D0">Zero Network</text>
 
     <!-- Pill 2 -->
     <rect x="202" y="0" width="276" height="44" rx="22" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
-    <text x="340" y="27" text-anchor="middle" class="mono" font-size="14.5" font-weight="600" fill="#F8FAFC">AES-256-GCM + Argon2id</text>
+    <text x="340" y="27" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14.5" font-weight="600" fill="#F8FAFC">AES-256-GCM + Argon2id</text>
 
     <!-- Pill 3 -->
     <rect x="494" y="0" width="184" height="44" rx="22" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
-    <text x="586" y="27" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#F8FAFC">Native Autofill</text>
+    <text x="586" y="27" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Native Autofill</text>
   </g>
 </svg>

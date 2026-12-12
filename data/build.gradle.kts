@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-  namespace = "com.keyguard.data"
+  namespace = "com.visepass.data"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {

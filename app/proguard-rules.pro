@@ -5,15 +5,15 @@
 # Keep kotlinx.serialization serializers & companions
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.SerializationKt
--keep,includedescriptorclasses class com.keyguard.data.**$$serializer { *; }
--keepclassmembers class com.keyguard.data.** {
+-keep,includedescriptorclasses class com.visepass.data.**$$serializer { *; }
+-keepclassmembers class com.visepass.data.** {
     *** Companion;
 }
--keepclasseswithmembers class com.keyguard.data.** {
+-keepclasseswithmembers class com.visepass.data.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.example.**$$serializer { *; }
--keepclassmembers class com.example.** {
+-keep,includedescriptorclasses class com.visepass.**$$serializer { *; }
+-keepclassmembers class com.visepass.** {
     *** Companion;
 }
 
@@ -23,8 +23,8 @@
 -dontwarn androidx.room.paging.**
 
 # Keep system AutofillService & Biometric components
--keep class com.keyguard.autofill.KeyGuardAutofillService { *; }
--keep class com.keyguard.autofill.AutofillUnlockActivity { *; }
+-keep class com.visepass.autofill.VisePassAutofillService { *; }
+-keep class com.visepass.autofill.AutofillUnlockActivity { *; }
 -keep class androidx.biometric.** { *; }
 
 # Strip verbose/debug/info/warning logs in release R8 builds

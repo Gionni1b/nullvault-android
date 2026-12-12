@@ -3,7 +3,7 @@
 
     <application>
         <service
-            android:name=".KeyGuardAutofillService"
+            android:name=".VisePassAutofillService"
             android:exported="true"
             android:label="@string/autofill_service_name"
             android:permission="android.permission.BIND_AUTOFILL_SERVICE">

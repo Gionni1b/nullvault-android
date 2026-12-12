@@ -1,12 +1,12 @@
 name: Feature Request
-description: Propose an improvement aligned with NullVault's offline-first architecture
+description: Propose an improvement aligned with VisePass's offline-first architecture
 title: "[Feature]: "
 labels: [ "enhancement" ]
 body:
   - type: markdown
     attributes:
       value: |
-        NullVault is strictly offline-first with zero network permissions, no cloud sync, and minimal dependencies. Proposals outside this scope will not be accepted.
+        VisePass is strictly offline-first with zero network permissions, no cloud sync, and minimal dependencies. Proposals outside this scope will not be accepted.
   - type: textarea
     id: summary
     attributes:

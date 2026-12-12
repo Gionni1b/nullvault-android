@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace = "com.keyguard.security"
+  namespace = "com.visepass.security"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
