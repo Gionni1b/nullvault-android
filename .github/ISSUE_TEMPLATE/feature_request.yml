@@ -1,0 +1,37 @@
+name: Feature Request
+description: Propose an improvement aligned with NullVault's offline-first architecture
+title: "[Feature]: "
+labels: [ "enhancement" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NullVault is strictly offline-first with zero network permissions, no cloud sync, and minimal dependencies. Proposals outside this scope will not be accepted.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & Proposal
+      description: Describe the use case and the minimal change you are proposing.
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Target Module
+      options:
+        - ":app"
+        - ":security"
+        - ":data"
+        - ":autofill"
+        - "Documentation / DX"
+    validations:
+      required: true
+  - type: checkboxes
+    id: offline_constraints
+    attributes:
+      label: Offline & Scope Alignment
+      options:
+        - label: This feature requires zero network permissions (`INTERNET`), cloud sync, or analytics.
+          required: true
+        - label: This feature preserves `android:allowBackup="false"` and existing vault backward compatibility.
+          required: true

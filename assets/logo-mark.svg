@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="NullVault Logo">
+  <defs>
+    <radialGradient id="nv-glow" cx="50%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0F1419" stroke="#26303D" stroke-width="2" />
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#nv-glow)" />
+  <path
+    d="M78,29.875 L64,22 L27.6,43 V85 L64,106 L100.4,85 V55.25 L89.9,61.375 V78.875 L64,93.75 L38.1,78.875 V49.125 L64,34.25 L68.9,37.05 Z"
+    fill="#10B981"
+  />
+  <path
+    d="M64,47.375 L78.35,55.6 L78.35,72.4 L64,80.625 L49.65,72.4 L49.65,55.6 Z"
+    fill="#F8FAFC"
+  />
+</svg>

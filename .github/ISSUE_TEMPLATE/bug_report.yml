@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a bug in NullVault
+title: "[Bug]: "
+labels: [ "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include real passwords, Master Passwords, keystore files, or CSV exports in this report. If you are reporting a security vulnerability, use **GitHub Security Advisories** instead of a public issue.
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version / Commit
+      description: Release version (e.g., 1.0) or commit SHA.
+      placeholder: "e.g., 1.0 (main @ abc1234)"
+    validations:
+      required: true
+  - type: input
+    id: android_environment
+    attributes:
+      label: Android Version & Device / ROM
+      description: Android API level / OS version and device or ROM details.
+      placeholder: "e.g., Android 15 (API 35), Pixel 8 / GrapheneOS"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Module
+      options:
+        - ":app"
+        - ":security"
+        - ":data"
+        - ":autofill"
+        - "Multiple / Unknown"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps
+      description: Minimal steps to reproduce the issue.
+      placeholder: |
+        1. Open...
+        2. Tap...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: Describe what you expected to happen and what actually happened. Include only sanitized logs if applicable.
+    validations:
+      required: true

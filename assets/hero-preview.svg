@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="NullVault Android App Preview: Lock Screen, Vault List, and System Autofill">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+    </style>
+    <radialGradient id="bg-emerald-center" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14" />
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="screen-glow" cx="50%" cy="16%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0F1419" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="clip-phone-1">
+      <rect x="140" y="70" width="380" height="760" rx="42" />
+    </clipPath>
+    <clipPath id="clip-phone-2">
+      <rect x="610" y="70" width="380" height="760" rx="42" />
+    </clipPath>
+    <clipPath id="clip-phone-3">
+      <rect x="1080" y="70" width="380" height="760" rx="42" />
+    </clipPath>
+  </defs>
+
+  <!-- Showcase Canvas -->
+  <rect width="1600" height="900" fill="#09090B" />
+  <rect width="1600" height="900" fill="url(#bg-emerald-center)" />
+
+  <!-- Subtle architectural horizontal rules -->
+  <line x1="0" y1="450" x2="1600" y2="450" stroke="#18181B" stroke-width="1" />
+  <line x1="800" y1="0" x2="800" y2="900" stroke="#18181B" stroke-width="1" />
+
+  <!-- ========================================================= -->
+  <!-- PHONE 1: LOCK & BIOMETRIC SCREEN                          -->
+  <!-- ========================================================= -->
+  <g clip-path="url(#clip-phone-1)">
+    <rect x="140" y="70" width="380" height="760" fill="#0F1419" />
+    <rect x="140" y="70" width="380" height="360" fill="url(#screen-glow)" />
+
+    <!-- Status Bar -->
+    <text x="172" y="102" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">9:41</text>
+    <rect x="424" y="90" width="52" height="16" rx="8" fill="#171E26" stroke="#26303D" stroke-width="1" />
+    <text x="450" y="101.5" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#10B981">OFFLINE</text>
+
+    <!-- Isolated Core Emblem -->
+    <rect x="298" y="142" width="64" height="64" rx="18" fill="#0F1419" stroke="#26303D" stroke-width="1.5" />
+    <g transform="translate(298,142) scale(0.5926)">
+      <path d="M62,34.5 L54,30 L33.2,42 V66 L54,78 L74.8,66 V49 L68.8,52.5 V62.5 L54,71 L39.2,62.5 V45.5 L54,37 L56.8,38.6 Z" fill="#10B981" />
+      <path d="M54,44.5 L62.2,49.2 L62.2,58.8 L54,63.5 L45.8,58.8 L45.8,49.2 Z" fill="#F8FAFC" />
+    </g>
+
+    <!-- Screen Title & Subtitle -->
+    <text x="330" y="238" text-anchor="middle" class="sans" font-size="22" font-weight="600" fill="#F8FAFC">Unlock NullVault</text>
+    <text x="330" y="263" text-anchor="middle" class="sans" font-size="12.5" fill="#94A3B8">Enter your Master Password to access your vault.</text>
+
+    <!-- Auth Card -->
+    <rect x="166" y="294" width="328" height="252" rx="22" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
+
+    <!-- Outlined Password Input -->
+    <rect x="186" y="322" width="288" height="52" rx="12" fill="#0F1419" stroke="#10B981" stroke-width="1.5" />
+    <rect x="196" y="314" width="108" height="14" rx="3" fill="#171E26" />
+    <text x="202" y="324" class="sans" font-size="11" font-weight="600" fill="#10B981">Master Password</text>
+    <text x="204" y="354" class="mono" font-size="16" letter-spacing="2" fill="#F8FAFC">••••••••••••</text>
+    <!-- Eye icon -->
+    <path d="M442,348 C446,342 454,342 458,348 C454,354 446,354 442,348 Z" fill="none" stroke="#94A3B8" stroke-width="1.6" />
+    <circle cx="450" cy="348" r="2.2" fill="#94A3B8" />
+
+    <!-- Primary Unlock Button -->
+    <rect x="186" y="394" width="288" height="48" rx="14" fill="#10B981" />
+    <text x="330" y="423" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#0F1419">Unlock Vault</text>
+
+    <!-- Biometric Outlined Button -->
+    <rect x="186" y="458" width="288" height="46" rx="14" fill="none" stroke="#26303D" stroke-width="1.5" />
+    <text x="330" y="486" text-anchor="middle" class="sans" font-size="13.5" font-weight="600" fill="#10B981">Unlock with Fingerprint</text>
+
+    <!-- KDF Pill -->
+    <text x="330" y="530" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Argon2id • StrongBox Keystore</text>
+
+    <!-- Bottom Biometric Prompt Card -->
+    <rect x="166" y="576" width="328" height="190" rx="24" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
+    <text x="330" y="610" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#F8FAFC">Unlock NullVault</text>
+    <text x="330" y="630" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Verify your fingerprint</text>
+    <circle cx="330" cy="686" r="30" fill="#064E3B" stroke="#10B981" stroke-width="1.5" />
+    <!-- Simplified Fingerprint Arcs -->
+    <path d="M318,689 A12,12 0 0,1 342,689" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" />
+    <path d="M322,692 A8,8 0 0,1 338,692" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+    <path d="M326,695 A4,4 0 0,1 334,695" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" />
+    <path d="M330,670 V680" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+    <text x="330" y="746" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#94A3B8">Use Master Password</text>
+
+    <!-- Gesture Pill -->
+    <rect x="278" y="810" width="104" height="4" rx="2" fill="#475569" />
+  </g>
+  <rect x="140" y="70" width="380" height="760" rx="42" fill="none" stroke="#26303D" stroke-width="2.5" />
+
+  <!-- ========================================================= -->
+  <!-- PHONE 2: VAULT CREDENTIALS LIST                           -->
+  <!-- ========================================================= -->
+  <g clip-path="url(#clip-phone-2)">
+    <rect x="610" y="70" width="380" height="760" fill="#0F1419" />
+
+    <!-- Status Bar -->
+    <text x="642" y="102" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">9:41</text>
+    <rect x="894" y="90" width="52" height="16" rx="8" fill="#171E26" stroke="#26303D" stroke-width="1" />
+    <text x="920" y="101.5" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#10B981">OFFLINE</text>
+
+    <!-- TopAppBar -->
+    <text x="636" y="144" class="sans" font-size="20" font-weight="600" fill="#F8FAFC">NullVault</text>
+    <text x="636" y="162" class="sans" font-size="11.5" fill="#94A3B8">4 saved credentials</text>
+    <!-- Lock Icon -->
+    <rect x="940" y="136" width="16" height="12" rx="3" fill="none" stroke="#F8FAFC" stroke-width="1.8" />
+    <path d="M944,136 V132 A4,4 0 0,1 952,132 V136" fill="none" stroke="#F8FAFC" stroke-width="1.8" />
+
+    <!-- Search Bar -->
+    <rect x="634" y="182" width="332" height="44" rx="14" fill="#171E26" stroke="#26303D" stroke-width="1.2" />
+    <circle cx="656" cy="204" r="6" fill="none" stroke="#94A3B8" stroke-width="1.6" />
+    <line x1="660.5" y1="208.5" x2="665" y2="213" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" />
+    <text x="676" y="208.5" class="sans" font-size="13" fill="#94A3B8">Search vault…</text>
+
+    <!-- Clipboard Countdown Banner -->
+    <rect x="634" y="238" width="332" height="38" rx="12" fill="#064E3B" />
+    <circle cx="654" cy="257" r="6" fill="none" stroke="#A7F3D0" stroke-width="1.5" />
+    <path d="M654,254 V257 L656.5,258.5" fill="none" stroke="#A7F3D0" stroke-width="1.5" stroke-linecap="round" />
+    <text x="668" y="261" class="mono" font-size="11" font-weight="500" fill="#A7F3D0">Password copied • clearing in 12s</text>
+    <text x="952" y="261" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#34D399">Clear</text>
+
+    <!-- Entry Card 1: GitHub -->
+    <rect x="634" y="290" width="332" height="82" rx="16" fill="#171E26" stroke="#26303D" stroke-width="1.2" />
+    <rect x="648" y="309" width="44" height="44" rx="12" fill="#064E3B" />
+    <text x="670" y="337" text-anchor="middle" class="sans" font-size="17" font-weight="700" fill="#10B981">G</text>
+    <text x="706" y="317" class="sans" font-size="15.5" font-weight="600" fill="#F8FAFC">GitHub</text>
+    <text x="706" y="336" class="sans" font-size="13" fill="#94A3B8">alice@example.org</text>
+    <text x="706" y="355" class="mono" font-size="11" font-weight="500" fill="#10B981">github.com</text>
+    <circle cx="940" cy="331" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="944.5" y1="331" x2="954" y2="331" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Entry Card 2: Proton Mail -->
+    <rect x="634" y="384" width="332" height="82" rx="16" fill="#171E26" stroke="#26303D" stroke-width="1.2" />
+    <rect x="648" y="403" width="44" height="44" rx="12" fill="#064E3B" />
+    <text x="670" y="431" text-anchor="middle" class="sans" font-size="17" font-weight="700" fill="#10B981">P</text>
+    <text x="706" y="411" class="sans" font-size="15.5" font-weight="600" fill="#F8FAFC">Proton Mail</text>
+    <text x="706" y="430" class="sans" font-size="13" fill="#94A3B8">alice.dev@proton.me</text>
+    <text x="706" y="449" class="mono" font-size="11" font-weight="500" fill="#10B981">account.proton.me</text>
+    <circle cx="940" cy="425" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="944.5" y1="425" x2="954" y2="425" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Entry Card 3: Cloudflare -->
+    <rect x="634" y="478" width="332" height="82" rx="16" fill="#171E26" stroke="#26303D" stroke-width="1.2" />
+    <rect x="648" y="497" width="44" height="44" rx="12" fill="#064E3B" />
+    <text x="670" y="525" text-anchor="middle" class="sans" font-size="17" font-weight="700" fill="#10B981">C</text>
+    <text x="706" y="505" class="sans" font-size="15.5" font-weight="600" fill="#F8FAFC">Cloudflare</text>
+    <text x="706" y="524" class="sans" font-size="13" fill="#94A3B8">ops@nullvault.local</text>
+    <text x="706" y="543" class="mono" font-size="11" font-weight="500" fill="#10B981">dash.cloudflare.com</text>
+    <circle cx="940" cy="519" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="944.5" y1="519" x2="954" y2="519" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Entry Card 4: Bitbucket -->
+    <rect x="634" y="572" width="332" height="82" rx="16" fill="#171E26" stroke="#26303D" stroke-width="1.2" />
+    <rect x="648" y="591" width="44" height="44" rx="12" fill="#064E3B" />
+    <text x="670" y="619" text-anchor="middle" class="sans" font-size="17" font-weight="700" fill="#10B981">B</text>
+    <text x="706" y="599" class="sans" font-size="15.5" font-weight="600" fill="#F8FAFC">Bitbucket</text>
+    <text x="706" y="618" class="sans" font-size="13" fill="#94A3B8">alice</text>
+    <text x="706" y="637" class="mono" font-size="11" font-weight="500" fill="#10B981">bitbucket.org</text>
+    <circle cx="940" cy="613" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="944.5" y1="613" x2="954" y2="613" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Floating Action Button -->
+    <rect x="912" y="672" width="54" height="54" rx="16" fill="#10B981" />
+    <line x1="939" y1="690" x2="939" y2="708" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="930" y1="699" x2="948" y2="699" stroke="#0F1419" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Bottom NavigationBar -->
+    <rect x="610" y="742" width="380" height="88" fill="#171E26" />
+    <line x1="610" y1="742" x2="990" y2="742" stroke="#26303D" stroke-width="1" />
+    <!-- Active Tab: Vault -->
+    <rect x="648" y="753" width="56" height="26" rx="13" fill="#064E3B" />
+    <circle cx="672" cy="766" r="4" fill="none" stroke="#A7F3D0" stroke-width="1.7" />
+    <line x1="676" y1="766" x2="683" y2="766" stroke="#A7F3D0" stroke-width="1.7" stroke-linecap="round" />
+    <text x="676" y="794" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#F8FAFC">Vault</text>
+    <!-- Tab: Generator -->
+    <text x="800" y="770" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#94A3B8">*#*</text>
+    <text x="800" y="794" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#94A3B8">Generator</text>
+    <!-- Tab: Settings -->
+    <circle cx="924" cy="766" r="5" fill="none" stroke="#94A3B8" stroke-width="1.7" />
+    <text x="924" y="794" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#94A3B8">Settings</text>
+
+    <!-- Gesture Pill -->
+    <rect x="748" y="810" width="104" height="4" rx="2" fill="#475569" />
+  </g>
+  <rect x="610" y="70" width="380" height="760" rx="42" fill="none" stroke="#26303D" stroke-width="2.5" />
+
+  <!-- ========================================================= -->
+  <!-- PHONE 3: ANDROID AUTOFILL OVERLAY                         -->
+  <!-- ========================================================= -->
+  <g clip-path="url(#clip-phone-3)">
+    <rect x="1080" y="70" width="380" height="760" fill="#0F1419" />
+
+    <!-- Underlying Dimmed Browser Context -->
+    <rect x="1104" y="124" width="332" height="38" rx="19" fill="#171E26" stroke="#26303D" stroke-width="1" />
+    <text x="1126" y="147" class="mono" font-size="11.5" fill="#94A3B8">https://github.com/login</text>
+    <rect x="1116" y="196" width="308" height="44" rx="10" fill="#171E26" />
+    <rect x="1116" y="254" width="308" height="44" rx="10" fill="#171E26" />
+
+    <!-- Scrim -->
+    <rect x="1080" y="70" width="380" height="760" fill="#000000" fill-opacity="0.58" />
+
+    <!-- Status Bar -->
+    <text x="1112" y="102" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">9:41</text>
+    <rect x="1364" y="90" width="52" height="16" rx="8" fill="#171E26" stroke="#26303D" stroke-width="1" />
+    <text x="1390" y="101.5" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#10B981">SECURE</text>
+
+    <!-- AutofillUnlockActivity Modal Card -->
+    <rect x="1102" y="210" width="336" height="456" rx="24" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
+
+    <!-- Card Header -->
+    <rect x="1124" y="234" width="42" height="42" rx="12" fill="#064E3B" />
+    <rect x="1139" y="251" width="12" height="10" rx="2.5" fill="none" stroke="#10B981" stroke-width="1.7" />
+    <path d="M1142,251 V248 A3,3 0 0,1 1148,248 V251" fill="none" stroke="#10B981" stroke-width="1.7" />
+    <text x="1178" y="251" class="sans" font-size="16" font-weight="600" fill="#F8FAFC">Select Credential</text>
+    <text x="1178" y="270" class="mono" font-size="12" font-weight="500" fill="#94A3B8">github.com</text>
+
+    <!-- Picker Row 1 -->
+    <rect x="1124" y="298" width="292" height="68" rx="14" fill="#26303D" />
+    <circle cx="1146" cy="332" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="1150.5" y1="332" x2="1159" y2="332" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+    <text x="1172" y="326" class="sans" font-size="14.5" font-weight="600" fill="#F8FAFC">GitHub</text>
+    <text x="1172" y="346" class="sans" font-size="12" fill="#94A3B8">alice@example.org</text>
+
+    <!-- Picker Row 2 (Subdomain Match) -->
+    <rect x="1124" y="376" width="292" height="68" rx="14" fill="#26303D" />
+    <circle cx="1146" cy="410" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="1150.5" y1="410" x2="1159" y2="410" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+    <text x="1172" y="404" class="sans" font-size="14.5" font-weight="600" fill="#F8FAFC">GitHub Staging</text>
+    <text x="1172" y="424" class="sans" font-size="11.5" fill="#94A3B8">deploy • Subdomain (github.com)</text>
+
+    <!-- Picker Row 3 -->
+    <rect x="1124" y="454" width="292" height="68" rx="14" fill="#26303D" />
+    <circle cx="1146" cy="488" r="4.5" fill="none" stroke="#10B981" stroke-width="1.8" />
+    <line x1="1150.5" y1="488" x2="1159" y2="488" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
+    <text x="1172" y="482" class="sans" font-size="14.5" font-weight="600" fill="#F8FAFC">GitHub Enterprise</text>
+    <text x="1172" y="502" class="sans" font-size="12" fill="#94A3B8">alice.sec@corp.local</text>
+
+    <!-- Browse All Link -->
+    <text x="1412" y="556" text-anchor="end" class="sans" font-size="12.5" font-weight="600" fill="#10B981">Browse all vault entries</text>
+
+    <!-- Divider & Cancel -->
+    <line x1="1124" y1="580" x2="1416" y2="580" stroke="#26303D" stroke-width="1" />
+    <text x="1412" y="622" text-anchor="end" class="sans" font-size="13.5" font-weight="600" fill="#94A3B8">Cancel</text>
+
+    <!-- Ephemeral Footnote Pill -->
+    <rect x="1148" y="704" width="244" height="30" rx="15" fill="#171E26" stroke="#26303D" stroke-width="1" />
+    <text x="1270" y="723" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Single-Use Autofill • FLAG_SECURE</text>
+
+    <!-- Gesture Pill -->
+    <rect x="1218" y="810" width="104" height="4" rx="2" fill="#475569" />
+  </g>
+  <rect x="1080" y="70" width="380" height="760" rx="42" fill="none" stroke="#26303D" stroke-width="2.5" />
+</svg>

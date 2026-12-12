@@ -1,73 +1,103 @@
+<div align="center">
+
+<img src="assets/logo-mark.svg" alt="NullVault Logo" width="80" height="80" />
+
 # NullVault
 
-**NullVault** is an offline-first Android password manager built with Kotlin and Jetpack Compose. It stores all credentials locally with authenticated encryption and declares zero network or external storage permissions.
+**Offline-first Android password manager. Zero network permissions, authenticated local encryption, and native system autofill.**
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-111111?style=flat-square)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-8.0%2B_(API_26)-111111?style=flat-square&logo=android&logoColor=white)](#building--testing)
+[![Network Permission](https://img.shields.io/badge/Network_Permission-None-00C853?style=flat-square)](#security-overview)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-111111?style=flat-square)](SECURITY.md)
+
+[Features](#features) · [Architecture](#architecture) · [Security](#security-overview) · [Autofill & CSV](#autofill--portability) · [Build](#building--testing)
+
+<br />
+
+<img src="assets/hero-preview.svg" alt="NullVault App Preview" width="100%" />
+
+</div>
 
 ---
 
-## Key Capabilities
+## Features
 
-- **Zero Network Footprint:** No `INTERNET` or `ACCESS_NETWORK_STATE` permissions, no analytics, and no cloud sync.
-- **Authenticated Local Encryption:** Per-entry AES-256-GCM encryption backed by a 256-bit `VaultKey`, with `Argon2id` master-password key derivation and hardware-backed biometric unlock (`StrongBox` / `TEE`).
-- **Tamper-Resistant Preferences:** Security-critical vault settings are authenticated with an `AndroidKeyStore` HMAC-SHA256 key and revert to strict defaults if modified outside the app.
-- **Android Autofill Integration:** Single-use unlock flow for filling and saving logins across native apps and verified web browsers, with strict domain and package matching.
-- **Chrome & Brave CSV Portability:** Streaming RFC-4180 CSV import and export using Android's Storage Access Framework (SAF) without broad storage permissions.
+* **Zero Network & Storage Footprint** — Declares no `INTERNET`, `ACCESS_NETWORK_STATE`, `READ_EXTERNAL_STORAGE`, or `MANAGE_EXTERNAL_STORAGE` permissions. No cloud sync, no telemetry, no analytics SDKs.
+* **Authenticated Local Vault** — Every credential is encrypted individually with **AES-256-GCM** under a 256-bit `VaultKey`, derived via **Argon2id** (`64 MiB`, `t=3`, `p=1`) and optionally wrapped with **Android Keystore** biometrics (`StrongBox` / `TEE`).
+* **Tamper-Evident Settings** — Security preferences are signed with an `AndroidKeyStore` **HMAC-SHA256** key and automatically revert to strict defaults if altered outside the app.
+* **Native Android Autofill** — Ephemeral single-use unlock flow for filling and saving credentials across native apps and verified web browsers.
+* **Chrome & Brave CSV Portability** — Streaming RFC-4180 CSV import and export through Android's Storage Access Framework (SAF) with duplicate resolution and re-authentication checks.
 
 ---
 
 ## Architecture
 
-| Module | Scope |
+NullVault isolates cryptographic primitives, persistence, and autofill surfaces into four focused Gradle modules:
+
+| Module | Responsibility |
 | :--- | :--- |
-| `:app` | Jetpack Compose Material 3 UI, `VaultViewModel`, lifecycle locking, and `MainActivity`. |
+| `:app` | Jetpack Compose Material 3 UI, `VaultViewModel`, lifecycle lock enforcement, and `MainActivity`. |
 | `:security` | `Argon2idKeyDerivationEngine`, `AesGcmCipher`, `SessionKeyHolder`, `KeystoreBiometricManager`, `AndroidKeystoreHeaderIntegritySigner`, `UnlockRateLimiter`, `SecureClipboardManager`, `PasswordGenerator`. |
 | `:data` | `VaultRepository`, `VaultDatabase` (Room), `VaultHeaderStore` (HMAC-signed Preferences DataStore), `AutofillMatchingPolicy`, `ChromeCsvCodec`, `KeyGuardContainer`. |
 | `:autofill` | `KeyGuardAutofillService`, `AutofillUnlockActivity`, `AutofillResponseFactory`, `PendingAutofillSaveStore`. |
 
 ---
 
-## Security & Cryptography Summary
+## Security Overview
 
-1. **Key Hierarchy:** Vault setup generates a random 256-bit `VaultKey`. Each credential (`VaultEntryPayload`) is encrypted individually using **AES-256-GCM** (96-bit random IV, 128-bit tag) with the entry `id` bound as Additional Authenticated Data (AAD). Passwords in JSON payloads are serialized as UTF-16 codepoint arrays (`CharArrayAsCodepointsSerializer`) to limit immutable `String` retention.
-2. **Key Derivation (KDF):** Derives the key-encryption key using **Argon2id** (`64 MiB` memory, `3` iterations, `1` lane, `16`-byte salt via `argon2kt`), wrapping `VaultKey` with domain-separated AAD (`nullvault:vault-key:master:v2`). Falls back to **PBKDF2-HMAC-SHA256** (`600,000` iterations) strictly on `LinkageError` if the native JNI library is unavailable; `OutOfMemoryError` is surfaced explicitly rather than silently downgrading.
-3. **Biometric Unlock:** Uses a `BIOMETRIC_STRONG` AES-256 key in `AndroidKeyStore` (`StrongBox` with `TEE` fallback), `setInvalidatedByBiometricEnrollment(true)`, and domain-separated AAD (`nullvault:vault-key:bio:v2`).
-4. **Metadata Integrity & Rate Limiting:** Header preferences are signed with an `AndroidKeyStore` `HMAC-SHA256` key (`keyguard_header_hmac_v1`, accessible before unlock). Failed unlock, export re-authentication, and password-change attempts are serialized via `Mutex` and enforce progressive cooldowns (`5s`, `15s`, `30s`, `60s`) after 3 failures using monotonic time (`elapsedRealtime`) and `BOOT_COUNT`.
-5. **Surface & Memory Hygiene:** `android:allowBackup="false"`, `FLAG_SECURE`, and `filterTouchesWhenObscured = true` across activities, dialogs, and sheets; immediate lock on `ACTION_SCREEN_OFF`; configurable background auto-lock (default `0s`, with a one-shot grace window scoped strictly to SAF document pickers); and immediate zeroing of in-memory keys, search queries, generated passwords, and pending Autofill save tokens upon locking.
+| Control | Implementation |
+| :--- | :--- |
+| **Vault Encryption** | Per-entry **AES-256-GCM** (96-bit random IV, 128-bit tag) with entry `id` bound as Additional Authenticated Data (AAD). |
+| **Key Derivation** | **Argon2id** (`64 MiB` memory, `3` iterations, `1` lane, `16`-byte salt via `argon2kt`) wrapping `VaultKey` with domain-separated AAD. |
+| **Biometric Unlock** | `BIOMETRIC_STRONG` AES-256 key in `AndroidKeyStore` (`StrongBox` with `TEE` fallback), invalidated on new biometric enrollment. |
+| **Header Integrity** | Preferences DataStore signed via `AndroidKeyStore` **HMAC-SHA256** (`keyguard_header_hmac_v1`). |
+| **Brute-Force Defense** | `Mutex`-serialized verification with progressive cooldowns (`5s`, `15s`, `30s`, `60s`) after 3 failures using `elapsedRealtime` and `BOOT_COUNT`. |
+| **Surface & Memory Hygiene** | `android:allowBackup="false"`, `FLAG_SECURE`, `filterTouchesWhenObscured`, instant lock on `ACTION_SCREEN_OFF`, and explicit zeroing of keys, search queries, and clipboard tokens. |
 
-For the full threat model, known limitations, and disclosure process, see [`SECURITY.md`](SECURITY.md).
+<details>
+<summary><strong>Cryptographic & Hardening Internals</strong></summary>
 
----
+* **Domain-Separated Key Wrapping:** Master-password wrapping uses AAD `nullvault:vault-key:master:v2`; biometric key wrapping uses `nullvault:vault-key:bio:v2`.
+* **KDF Fallback Policy:** Falls back to **PBKDF2-HMAC-SHA256** (`600,000` iterations) strictly on `LinkageError` if the native JNI library cannot load; `OutOfMemoryError` is surfaced explicitly rather than silently downgrading.
+* **Reduced String Retention:** Passwords inside encrypted JSON payloads are serialized as UTF-16 codepoint arrays (`CharArrayAsCodepointsSerializer`) to minimize immutable `String` instances in heap memory.
+* **Auto-Lock Scopes:** Configurable background auto-lock (default `0s`), preserving a single-shot grace window scoped strictly to system SAF document pickers.
 
-## Autofill Behavior
+</details>
 
-- **Native Apps:** Exact case-insensitive `packageName` matching only.
-- **Web Browsers:** `webDomain` requests are accepted only from recognized browsers verified on-device via `PackageManager` (installed, non-debuggable, non-debug signing certificate, plus `FLAG_SYSTEM` for legacy `com.android.browser`).
-- **Subdomains:** One-way matching allows a saved `example.com` entry to fill `login.example.com` (never the reverse) and rejects multi-tenant / shared public suffixes (`SHARED_PUBLIC_SUFFIXES`).
-- **Lazy Decryption:** Ephemeral Autofill unlock decrypts only matching entries by default; listing the full vault requires an explicit user action.
-
----
-
-## Chrome & Brave CSV Import / Export
-
-- **Import:** Streams RFC-4180 CSVs up to `16 MiB` (`MAX_IMPORT_BYTES`) with UTF-8 BOM handling, 4-column (`name,url,username,password`) or 5-column (`note`) layouts, port/path preservation, and interactive duplicate resolution (*Skip* or *Overwrite*).
-- **Export (`nullvault-passwords.csv`):** Requires acknowledging an unencrypted-file warning and re-authenticating with the Master Password or strong biometrics before launching the system document picker.
-
-> **Plaintext CSV Warning:** Exported CSV files are unencrypted. Import them directly into your target browser, avoid opening them in spreadsheet applications (which can execute formulas via CSV injection), and permanently delete the exported file immediately afterward.
+> For the full threat model, known limitations, and vulnerability disclosure process, read [`SECURITY.md`](SECURITY.md).
 
 ---
 
-## Version Compatibility
+## Autofill & Portability
 
-- **Room Schema (`VaultDatabase`):** Versioned with `exportSchema = true` (`data/schemas/`) and explicit `VaultDatabase.MIGRATIONS`—destructive fallback is disabled.
-- **Headers & Wrappers:** Supports reading and upgrading v1 DataStore headers, v1 un-AAD-tagged master/biometric key wrappers, and legacy JSON string password fields without data loss.
+### Android Autofill Matching
+* **Native Apps:** Strict case-insensitive `packageName` matching only.
+* **Web Browsers:** `webDomain` requests are accepted only from recognized browsers verified on-device via `PackageManager` (installed, non-debuggable, non-debug signing certificate, plus `FLAG_SYSTEM` for legacy `com.android.browser`).
+* **Subdomains:** One-way matching allows a saved `example.com` credential to fill `login.example.com` (never the reverse) and blocks shared public suffixes (`SHARED_PUBLIC_SUFFIXES`).
+* **Lazy Decryption:** Ephemeral Autofill unlock decrypts only matching entries by default; browsing the full vault requires an explicit action.
+
+### Chrome & Brave CSV Import / Export
+* **Import:** Streams RFC-4180 CSV files up to `16 MiB` (`MAX_IMPORT_BYTES`) with UTF-8 BOM handling, 4-column (`name,url,username,password`) or 5-column (`note`) layouts, port/path preservation, and interactive duplicate resolution (*Skip* or *Overwrite*).
+* **Export (`nullvault-passwords.csv`):** Requires acknowledging an unencrypted-file warning and re-authentication with the Master Password or strong biometrics before opening the system document picker.
+
+> **Plaintext CSV Warning:** Exported CSV files are unencrypted. Import them directly into your destination browser, avoid opening them in spreadsheet editors (CSV formula injection risk), and permanently delete the file immediately afterward.
+
+---
+
+## Schema & Upgrade Compatibility
+
+* **Room Database (`VaultDatabase`):** Versioned with `exportSchema = true` (`data/schemas/`) and explicit `VaultDatabase.MIGRATIONS` — destructive fallback is disabled.
+* **Legacy Upgrades:** Supports migrating v1 DataStore headers, v1 un-AAD-tagged master/biometric key wrappers, and legacy JSON string password fields without data loss.
 
 ---
 
 ## Building & Testing
 
-### Requirements
-- JDK 17–21
-- Android Gradle Plugin `9.1.1` / Gradle `9.3.1`
-- Android SDK `compileSdk 36` (`minSdk 26`, `targetSdk 36`)
+### Prerequisites
+* **JDK:** 17–21
+* **Gradle / AGP:** Gradle `9.3.1` · Android Gradle Plugin `9.1.1`
+* **Android SDK:** `compileSdk 36` (`minSdk 26`, `targetSdk 36`)
 
 ### Commands
 
@@ -75,20 +105,18 @@ For the full threat model, known limitations, and disclosure process, see [`SECU
 # Run all unit and Robolectric tests across :app, :security, :data, and :autofill
 ./gradlew testDebugUnitTest
 
-# Build debug APK
+# Assemble debug APK
 ./gradlew :app:assembleDebug
 
-# Build R8-minified release APK (provide local signing credentials outside Git)
+# Assemble R8-minified release APK (keep signing secrets outside Git)
 KEYSTORE_PATH=/path/to/upload.jks \
 STORE_PASSWORD=*** \
 KEY_PASSWORD=*** \
 ./gradlew :app:assembleRelease
 ```
 
-Never commit private `.jks` / `.keystore` files, `.env` secrets, or `.csv` password exports.
-
 ---
 
 ## License
 
-Licensed under the **Apache License 2.0**. See [`LICENSE`](LICENSE) and [`SECURITY.md`](SECURITY.md).
+Distributed under the **Apache License 2.0**. See [`LICENSE`](LICENSE) for details.

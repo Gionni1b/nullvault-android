@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="NullVault Social Preview">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+    </style>
+    <radialGradient id="og-glow" cx="82%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="640" fill="#09090B" />
+  <rect width="1280" height="640" fill="url(#og-glow)" />
+
+  <!-- Subtle Right Architectural Mark -->
+  <g transform="translate(870, 90) scale(4.2)" opacity="0.14">
+    <path d="M62,34.5 L54,30 L33.2,42 V66 L54,78 L74.8,66 V49 L68.8,52.5 V62.5 L54,71 L39.2,62.5 V45.5 L54,37 L56.8,38.6 Z" fill="none" stroke="#10B981" stroke-width="1.2" />
+    <path d="M54,44.5 L62.2,49.2 L62.2,58.8 L54,63.5 L45.8,58.8 L45.8,49.2 Z" fill="none" stroke="#F8FAFC" stroke-width="1" />
+  </g>
+
+  <!-- Safe Inset Card Frame -->
+  <rect x="56" y="56" width="1168" height="528" rx="32" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Logo Mark -->
+  <g transform="translate(112, 134)">
+    <rect x="0" y="0" width="96" height="96" rx="22" fill="#0F1419" stroke="#26303D" stroke-width="2" />
+    <g transform="scale(0.8889)">
+      <path d="M62,34.5 L54,30 L33.2,42 V66 L54,78 L74.8,66 V49 L68.8,52.5 V62.5 L54,71 L39.2,62.5 V45.5 L54,37 L56.8,38.6 Z" fill="#10B981" />
+      <path d="M54,44.5 L62.2,49.2 L62.2,58.8 L54,63.5 L45.8,58.8 L45.8,49.2 Z" fill="#F8FAFC" />
+    </g>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="112" y="308" class="sans" font-size="68" font-weight="700" letter-spacing="-1.5" fill="#F8FAFC">NullVault</text>
+  <text x="112" y="358" class="sans" font-size="23" font-weight="400" fill="#94A3B8">Offline-first Android password manager with zero network permissions.</text>
+
+  <!-- Spec Pills -->
+  <g transform="translate(112, 412)">
+    <!-- Pill 1 -->
+    <rect x="0" y="0" width="186" height="44" rx="22" fill="#064E3B" stroke="#10B981" stroke-width="1.2" />
+    <circle cx="24" cy="22" r="5" fill="#10B981" />
+    <text x="39" y="27" class="sans" font-size="15" font-weight="600" fill="#A7F3D0">Zero Network</text>
+
+    <!-- Pill 2 -->
+    <rect x="202" y="0" width="276" height="44" rx="22" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
+    <text x="340" y="27" text-anchor="middle" class="mono" font-size="14.5" font-weight="600" fill="#F8FAFC">AES-256-GCM + Argon2id</text>
+
+    <!-- Pill 3 -->
+    <rect x="494" y="0" width="184" height="44" rx="22" fill="#171E26" stroke="#26303D" stroke-width="1.5" />
+    <text x="586" y="27" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#F8FAFC">Native Autofill</text>
+  </g>
+</svg>
