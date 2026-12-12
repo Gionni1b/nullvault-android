@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="deep_slate">#FF0F1419</color>
+    <color name="elevated_slate">#FF171E26</color>
+    <color name="precision_emerald">#FF10B981</color>
+    <color name="crisp_alabaster">#FFF8FAFC</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

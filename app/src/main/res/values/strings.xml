@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NullVault</string>
+    <string name="autofill_service_label">NullVault Autofill</string>
+    <string name="theme_title_autofill">Unlock NullVault</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "NullVault",
+  "description": "100% offline Android password manager with AES-256-GCM VaultKey hierarchy, Argon2id KDF, StrongBox/TEE biometric unlock, and AutofillService integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
