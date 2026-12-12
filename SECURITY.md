@@ -1,40 +1,42 @@
-# Security Policy — NullVault
+# Security Policy
 
-## Architettura e Garanzie Principali
+## Security Architecture
 
-NullVault adotta un modello **100% offline-first** verificabile direttamente dal manifest finale e dai sorgenti:
-- **Zero rete e zero telemetria:** Nessun permesso `INTERNET` o SDK analitico/cloud.
-- **Crittografia locale autenticata:** `VaultKey` a 256 bit protetta da `Argon2id` (`64 MiB`, `t=3`, `p=1`) e `AES-256-GCM` con AAD separata per contesto (`master:v2`, `bio:v2`, entry `id`).
-- **Keystore hardware e anti-manomissione:** Protezione biometrica `BIOMETRIC_STRONG` (`StrongBox` / `TEE`) con invalidazione automatica al cambio impronte e verifica HMAC-SHA256 dei metadati su chiave hardware in `AndroidKeyStore`.
-- **Protezione UI & Tapjacking:** `FLAG_SECURE` e `filterTouchesWhenObscured = true` attivi su `MainActivity`, `AutofillUnlockActivity`, finestre di dialogo e fogli informativi.
+NullVault operates offline-first without network or external storage permissions, verifiable in the merged release manifest and source modules:
 
----
-
-## Modello di Minaccia e Limitazioni Note
-
-1. **Dispositivi compromessi / Root:** Su dispositivi con bootloader sbloccato, privilegi `root` attivi o strumenti di introspezione di sistema, nessun password manager locale può proteggere i segreti presenti in memoria durante il periodo in cui il vault è sbloccato. Usa il timeout di auto-lock predefinito (`0s`) e disabilita la biometria se operi in contesti ad alto rischio.
-2. **Esportazione CSV in chiaro:** La funzione di esportazione compatibile Chrome/Brave genera un file `.csv` **non cifrato** tramite Android SAF. Dopo l'importazione nel servizio di destinazione, elimina permanentemente il file CSV dal dispositivo e dal cestino di sistema. Non aprire i file CSV con software di fogli di calcolo (rischio esecuzione formule / CSV injection).
-3. **Nessun recupero password o backup cloud:** `allowBackup="false"` protegge dai dump cloud/ADB ma implica che la perdita della Master Password comporta la perdita irreversibile dei dati.
+- **No Network or Broad Storage:** Zero `INTERNET`, `ACCESS_NETWORK_STATE`, `READ_EXTERNAL_STORAGE`, or `MANAGE_EXTERNAL_STORAGE` permissions.
+- **Backup Isolation:** `android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, and restrictive `backup_rules.xml` / `data_extraction_rules.xml` policies prevent ADB and cloud backups of the Room database and DataStore files.
+- **Authenticated Encryption:** A 256-bit `VaultKey` encrypts each credential (`VaultEntryPayload`) via `AES-256-GCM` with entry-ID AAD. `VaultKey` is wrapped with an `Argon2id`-derived key (`64 MiB`, `t=3`, `p=1`, domain-separated AAD `nullvault:vault-key:master:v2`).
+- **Hardware Keystore & Integrity:** Biometric unlock uses a `BIOMETRIC_STRONG` AES-256 key (`StrongBox` with `TEE` fallback) invalidated on biometric enrollment changes (`nullvault:vault-key:bio:v2`). Security metadata in `VaultHeaderStore` is signed with an `AndroidKeyStore` `HMAC-SHA256` key (`keyguard_header_hmac_v1`); verification failures enforce safe defaults (`autoLock = 0s`, `clipboard = 15s`, biometrics off) until a valid Master Password AEAD decryption succeeds.
+- **Surface Protection:** `FLAG_SECURE` and `filterTouchesWhenObscured = true` are enforced across `MainActivity`, `AutofillUnlockActivity`, dialogs, and bottom sheets.
 
 ---
 
-## Buone Pratiche per Contributor e Build Open-Source
+## Threat Model & Known Limitations
 
-- **Mai committare keystore o segreti:** Verifica sempre `git status` prima di un commit affinché file `.jks`, `.keystore` privati, `.env` locali o file `.csv` non vengano tracciati.
-- **Verifica del manifest `release`:** Prima di pubblicare una release, ispeziona il manifest unito (`app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml`) per confermare l'assenza di permessi `INTERNET` o broad storage e la presenza di `android:allowBackup="false"`.
-- **Nessuna migrazione distruttiva:** Ogni futura modifica allo schema `VaultDatabase` deve incrementare la `version` e fornire una `Migration` esplicita registrata in `VaultDatabase.MIGRATIONS`.
+1. **Compromised or Rooted Devices:** While the vault is unlocked, decrypted entries and session state reside in process memory. On devices with root access, an unlocked bootloader, or attached system debuggers, local runtime memory cannot be isolated from privileged attackers. Keep auto-lock set to `Immediate (0s)` and disable biometrics in high-risk environments.
+2. **Unencrypted CSV Exports:** Exporting credentials via SAF produces a plaintext `.csv` file. Delete the file permanently (including system trash) immediately after importing it into your destination browser, and do not open untrusted CSVs in spreadsheet software due to formula/CSV injection risks.
+3. **No Account or Password Recovery:** Because no keys leave the device and backups are disabled, forgetting your Master Password results in permanent data loss.
 
 ---
 
-## Segnalazione Responsabile di Vulnerabilità
+## Contributor & Release Verification
 
-Se individui una vulnerabilità crittografica, di bypass Autofill, di persistenza o di sicurezza Android in NullVault:
+- **No Secrets in Git:** Ensure private `.jks` / `.keystore` files, `.env` files, and `.csv` exports remain untracked.
+- **Release Manifest Check:** Inspect `app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml` before publishing a release to confirm `android:allowBackup="false"` and the absence of network or storage permissions.
+- **Non-Destructive Migrations:** Any schema increment to `VaultDatabase` must update `version` and register an explicit `Migration` in `VaultDatabase.MIGRATIONS`.
 
-1. **Non aprire una Issue pubblica** contenente exploit o dettagli riproducibili prima che la correzione sia disponibile.
-2. Segnala il problema in modo privato utilizzando **GitHub Security Advisories** (*Repository → Security → Advisories → Report a vulnerability*).
-3. Includi, se possibile:
-   - Versione dell'app / commit SHA e livello API Android.
-   - Moduli/classi coinvolte e descrizione dell'impatto.
-   - Passi minimi riproducibili o test di verifica (unit/Robolectric).
+---
 
-I maintainer confermeranno la ricezione della segnalazione, valuteranno la severità e coordineranno una patch e un avviso di sicurezza prima della divulgazione pubblica.
+## Reporting a Vulnerability
+
+If you discover a cryptographic flaw, Autofill matching bypass, memory/surface leak, or persistence issue:
+
+1. **Do not open a public issue** with exploit details or reproduction steps before a fix is released.
+2. Submit a private report via **GitHub Security Advisories** (*Security → Advisories → Report a vulnerability* in the NullVault repository).
+3. Include, where applicable:
+   - App version / commit SHA and Android API level.
+   - Affected module(s) and security impact.
+   - Minimal reproduction steps or unit/Robolectric test cases.
+
+Maintainers will acknowledge the report, assess severity, and coordinate a patch and advisory prior to public disclosure.

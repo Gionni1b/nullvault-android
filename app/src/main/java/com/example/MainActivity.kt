@@ -140,7 +140,7 @@ class MainActivity : FragmentActivity() {
 
   private fun startBiometricUnlock(uiState: VaultUiState) {
     if (uiState.headerState.isIntegrityTampered) {
-      viewModel.showError("Vault header integrity check failed. Unlock with Master Password.")
+      viewModel.showError("Vault settings check failed. Unlock with your Master Password.")
       return
     }
     val bioWrapped = uiState.headerState.biometricWrappedVaultKey ?: return
@@ -158,7 +158,7 @@ class MainActivity : FragmentActivity() {
     viewModel.biometricManager.authenticate(
       activity = this,
       title = "Unlock NullVault",
-      subtitle = "Use your fingerprint to decrypt VaultKey",
+      subtitle = "Verify your fingerprint",
       negativeButtonText = "Use Master Password",
       cipher = cipher,
       onSuccess = { authedCipher -> viewModel.unlockWithBiometricCipher(authedCipher) },
@@ -173,14 +173,14 @@ class MainActivity : FragmentActivity() {
       try {
         viewModel.biometricManager.prepareEncryptCipher()
       } catch (e: Exception) {
-        viewModel.showError(e.message ?: "Unable to initialize biometric Keystore key.")
+        viewModel.showError(e.message ?: "Unable to set up biometric unlock.")
         return
       }
 
     viewModel.biometricManager.authenticate(
       activity = this,
       title = "Enable Biometric Unlock",
-      subtitle = "Authenticate to bind a hardware AES-256 key to your fingerprint",
+      subtitle = "Verify your fingerprint to enable biometric unlock",
       negativeButtonText = "Cancel",
       cipher = cipher,
       onSuccess = { authedCipher -> viewModel.enableBiometricUnlock(this, authedCipher) },
@@ -206,8 +206,8 @@ class MainActivity : FragmentActivity() {
 
     viewModel.biometricManager.authenticate(
       activity = this,
-      title = "Authorize CSV Export",
-      subtitle = "Verify identity before exporting plaintext passwords",
+      title = "Confirm Export",
+      subtitle = "Verify your identity to export passwords",
       negativeButtonText = "Use Master Password",
       cipher = cipher,
       onSuccess = { authedCipher -> viewModel.verifyCsvExportWithBiometric(authedCipher) },

@@ -144,7 +144,7 @@ class KeyGuardAutofillService : AutofillService() {
         val container = KeyGuardGraph.get(applicationContext)
         val repo = container.vaultRepository
         if (!repo.getHeader().isInitialized) {
-          callback.onFailure("Set up NullVault before saving credentials.")
+          callback.onFailure("Set up NullVault before saving logins.")
           return@launch
         }
 
@@ -208,7 +208,7 @@ class KeyGuardAutofillService : AutofillService() {
       callback.onSuccess(pendingIntent.intentSender)
     } else {
       AesGcmCipher.wipe(passwordChars)
-      callback.onFailure("Unlock NullVault first to save credentials.")
+      callback.onFailure("Unlock NullVault to save logins.")
     }
   }
 

@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -40,6 +39,7 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,6 +50,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -61,7 +62,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,13 +70,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.SecureFlagPolicy
 import com.example.ui.CsvExportPhase
 import com.example.ui.VaultUiState
@@ -110,6 +108,7 @@ fun SettingsScreen(
 ) {
   val context = LocalContext.current
   var showChangePasswordDialog by remember { mutableStateOf(false) }
+  var infoTopic by remember { mutableStateOf<SecurityInfoTopic?>(null) }
 
   val importDocumentLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -141,13 +140,24 @@ fun SettingsScreen(
         title = {
           Column {
             Text(
-              text = "Security Settings",
+              text = "Settings",
               style = MaterialTheme.typography.titleLarge,
             )
             Text(
-              text = "Offline hardware & vault controls",
+              text = "Security, autofill, and backups",
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        },
+        actions = {
+          IconButton(
+            onClick = { infoTopic = SecurityInfoTopic.VAULT_SECURITY },
+            modifier = Modifier.testTag("settings_security_info_button"),
+          ) {
+            Icon(
+              imageVector = Icons.Outlined.Info,
+              contentDescription = "Offline security model info",
             )
           }
         },
@@ -204,7 +214,7 @@ fun SettingsScreen(
                 tint = levelColor,
               )
               Text(
-                text = "Keystore Hardware Status",
+                text = "Device Keystore",
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f),
               )
@@ -235,7 +245,7 @@ fun SettingsScreen(
                 null -> "Not initialized"
               }
             Text(
-              text = "Active KDF: $kdfLabel",
+              text = "Key derivation: $kdfLabel",
               style = MaterialTheme.typography.labelSmall.merge(NullVaultMonoTextStyle),
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -269,15 +279,15 @@ fun SettingsScreen(
               )
               Column(modifier = Modifier.weight(1f)) {
                 Text(
-                  text = "System Autofill Service",
+                  text = "Autofill Service",
                   style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
                   text =
                     if (uiState.isAutofillServiceEnabled) {
-                      "NullVault is active as your system autofill provider."
+                      "Active as your system autofill provider."
                     } else {
-                      "Select NullVault in Android Autofill settings to fill and save passwords across apps."
+                      "Enable in Android settings to fill and save logins in apps and browsers."
                     },
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -300,9 +310,9 @@ fun SettingsScreen(
             ) {
               Text(
                 if (uiState.isAutofillServiceEnabled) {
-                  "Manage System Autofill"
+                  "Autofill Settings"
                 } else {
-                  "Enable NullVault Autofill"
+                  "Enable Autofill"
                 },
               )
             }
@@ -331,13 +341,23 @@ fun SettingsScreen(
               )
               Column(modifier = Modifier.weight(1f)) {
                 Text(
-                  text = "Chrome & Brave CSV Portability",
+                  text = "Import & Export CSV",
                   style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                  text = "Import or export standard browser password CSV files offline via Android's document picker.",
+                  text = "Compatible with Chrome and Brave password files.",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              IconButton(
+                onClick = { infoTopic = SecurityInfoTopic.CSV_PORTABILITY },
+                modifier = Modifier.testTag("settings_csv_info_button"),
+              ) {
+                Icon(
+                  imageVector = Icons.Outlined.Info,
+                  contentDescription = "CSV format and safety info",
+                  tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
               }
             }
@@ -363,7 +383,7 @@ fun SettingsScreen(
                   modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Import CSV")
+                Text("Import")
               }
 
               OutlinedButton(
@@ -378,7 +398,7 @@ fun SettingsScreen(
                   modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Export CSV")
+                Text("Export")
               }
             }
           }
@@ -407,9 +427,9 @@ fun SettingsScreen(
                 Text(
                   text =
                     if (ks.biometricAvailable) {
-                      "Wrap a copy of VaultKey with an auth-bound Keystore key."
+                      "Use your fingerprint to unlock NullVault."
                     } else {
-                      "No strong biometrics enrolled on this device."
+                      "No biometrics enrolled on this device."
                     },
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -443,7 +463,7 @@ fun SettingsScreen(
               Column(modifier = Modifier.weight(1f)) {
                 Text("Change Master Password", style = MaterialTheme.typography.titleMedium)
                 Text(
-                  text = "Re-wraps VaultKey only without re-encrypting vault records.",
+                  text = "Update the password used to unlock your vault.",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -472,7 +492,7 @@ fun SettingsScreen(
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
               )
-              Text("Auto-Lock on Background", style = MaterialTheme.typography.titleMedium)
+              Text("Auto-Lock", style = MaterialTheme.typography.titleMedium)
             }
             FlowRow(
               horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -499,7 +519,7 @@ fun SettingsScreen(
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
               )
-              Text("Clipboard Auto-Clear", style = MaterialTheme.typography.titleMedium)
+              Text("Clear Clipboard", style = MaterialTheme.typography.titleMedium)
             }
             FlowRow(
               horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -527,9 +547,9 @@ fun SettingsScreen(
                   tint = MaterialTheme.colorScheme.primary,
                 )
                 Column(modifier = Modifier.weight(1f)) {
-                  Text("Material You Dynamic Color", style = MaterialTheme.typography.titleMedium)
+                  Text("Dynamic Color", style = MaterialTheme.typography.titleMedium)
                   Text(
-                    text = "Disable to use NullVault's Deep Slate & Precision Emerald palette.",
+                    text = "Match your device wallpaper colors (Material You).",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                   )
@@ -593,6 +613,12 @@ fun SettingsScreen(
       },
     )
   }
+  infoTopic?.let { topic ->
+    SecurityInfoDialog(
+      topic = topic,
+      onDismiss = { infoTopic = null },
+    )
+  }
 }
 
 @Composable
@@ -616,7 +642,7 @@ private fun CsvImportPreviewDialog(
       ),
     title = {
       SecureDialogWindowEffect()
-      Text("Import Chrome / Brave CSV")
+      Text("Import Passwords")
     },
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -630,34 +656,34 @@ private fun CsvImportPreviewDialog(
             verticalArrangement = Arrangement.spacedBy(6.dp),
           ) {
             Text(
-              text = "${preview.newCount} new credential(s) ready to import",
+              text = "${preview.newCount} new credential(s)",
               style = MaterialTheme.typography.bodyMedium,
               fontWeight = FontWeight.Medium,
             )
             if (preview.vaultDuplicateCount > 0) {
               Text(
-                text = "${preview.vaultDuplicateCount} matching existing vault credential(s)",
+                text = "${preview.vaultDuplicateCount} already in vault",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
             if (preview.intraCsvDuplicateCount > 0) {
               Text(
-                text = "${preview.intraCsvDuplicateCount} duplicate row(s) inside the CSV file",
+                text = "${preview.intraCsvDuplicateCount} duplicate row(s) in file",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
             if (preview.duplicateCount == 0) {
               Text(
-                text = "0 duplicates detected",
+                text = "No duplicates found",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
             if (preview.skippedInvalidCount > 0) {
               Text(
-                text = "${preview.skippedInvalidCount} incomplete row(s) ignored",
+                text = "${preview.skippedInvalidCount} incomplete row(s) skipped",
                 style = MaterialTheme.typography.bodySmall,
                 color = SecurityWarning,
               )
@@ -667,7 +693,7 @@ private fun CsvImportPreviewDialog(
 
         if (preview.duplicateCount > 0) {
           Text(
-            text = "How should duplicate entries be handled?",
+            text = "Duplicate entries",
             style = MaterialTheme.typography.titleSmall,
           )
 
@@ -689,7 +715,7 @@ private fun CsvImportPreviewDialog(
               Column {
                 Text("Skip duplicates", style = MaterialTheme.typography.bodyMedium)
                 Text(
-                  text = "Keep existing vault entries and first CSV row unchanged.",
+                  text = "Keep existing entries unchanged.",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -713,7 +739,7 @@ private fun CsvImportPreviewDialog(
               Column {
                 Text("Overwrite duplicates", style = MaterialTheme.typography.bodyMedium)
                 Text(
-                  text = "Update matches with the latest CSV row values.",
+                  text = "Replace matches with the latest row in the file.",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -732,7 +758,7 @@ private fun CsvImportPreviewDialog(
         if (isBusy) {
           CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
           Spacer(modifier = Modifier.width(8.dp))
-          Text("Encrypting…")
+          Text("Importing…")
         } else {
           Text("Import")
         }
@@ -763,13 +789,13 @@ private fun CsvExportWarningDialog(
         tint = SecurityWarning,
       )
     },
-    title = { Text("Plaintext CSV Warning") },
+    title = { Text("Unencrypted CSV Export") },
     text = {
       Text(
         text =
-          "Exporting $entryCount credential(s) creates an UNENCRYPTED CSV file compatible with Google Chrome and Brave.\n\n" +
-            "Anyone or any app with access to that file can read your passwords. " +
-            "Import it directly into your browser—never open it in spreadsheet apps (Excel/Sheets)—and delete the CSV permanently right after importing.",
+          "Exporting $entryCount password(s) creates an unencrypted CSV file.\n\n" +
+            "Anyone with access to this file can read your passwords. " +
+            "Import it directly into your browser, avoid opening it in spreadsheet apps, and delete it immediately afterward.",
         style = MaterialTheme.typography.bodyMedium,
       )
     },
@@ -779,7 +805,7 @@ private fun CsvExportWarningDialog(
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
         modifier = Modifier.testTag("csv_export_warning_continue_button"),
       ) {
-        Text("Understand & Continue")
+        Text("Continue")
       }
     },
     dismissButton = {
@@ -814,12 +840,12 @@ private fun CsvExportReauthDialog(
       ),
     title = {
       SecureDialogWindowEffect()
-      Text("Re-Authenticate to Export")
+      Text("Confirm Identity")
     },
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-          text = "Verify your identity before choosing where to save the plaintext CSV file.",
+          text = "Verify your Master Password or fingerprint before saving the CSV file.",
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -886,7 +912,7 @@ private fun CsvExportReauthDialog(
         } else if (isLockedOut) {
           Text("Wait ${uiState.cooldownRemainingSeconds}s")
         } else {
-          Text("Verify & Choose File")
+          Text("Continue")
         }
       }
     },
@@ -1005,7 +1031,7 @@ private fun ChangeMasterPasswordDialog(
         if (isBusy) {
           CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
           Spacer(modifier = Modifier.width(8.dp))
-          Text("Re-wrapping…")
+          Text("Updating…")
         } else if (isLockedOut) {
           Text("Wait ${cooldownRemainingSeconds}s")
         } else {
@@ -1017,19 +1043,4 @@ private fun ChangeMasterPasswordDialog(
       OutlinedButton(onClick = onDismiss, enabled = !isBusy) { Text("Cancel") }
     },
   )
-}
-
-@Composable
-private fun SecureDialogWindowEffect() {
-  val view = LocalView.current
-  DisposableEffect(view) {
-    view.rootView.filterTouchesWhenObscured = true
-    val window = (view.parent as? DialogWindowProvider)?.window
-    window?.setFlags(
-      WindowManager.LayoutParams.FLAG_SECURE,
-      WindowManager.LayoutParams.FLAG_SECURE,
-    )
-    window?.decorView?.filterTouchesWhenObscured = true
-    onDispose {}
-  }
 }

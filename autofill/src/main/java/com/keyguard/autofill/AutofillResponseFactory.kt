@@ -55,7 +55,7 @@ object AutofillResponseFactory {
       buildRemoteViews(
         context = context,
         title = "Unlock NullVault",
-        subtitle = "Tap to unlock credentials for ${parsed.displayTarget}",
+        subtitle = "Tap to fill for ${parsed.displayTarget}",
       )
 
     val builder = FillResponse.Builder()
@@ -91,7 +91,7 @@ object AutofillResponseFactory {
     val subtitle =
       if (isSubdomain) {
         val rootDomain = AutofillMatchingPolicy.normalizeDomain(entry.packageOrDomain) ?: entry.packageOrDomain
-        "$baseSubtitle • Subdomain of $rootDomain"
+        "$baseSubtitle • Subdomain ($rootDomain)"
       } else {
         baseSubtitle
       }

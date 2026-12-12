@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.WifiOff
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -90,6 +91,7 @@ fun SetupVaultScreen(
   var confirmPassword by remember { mutableStateOf("") }
   var showPassword by rememberSaveable { mutableStateOf(false) }
   var localError by remember { mutableStateOf<String?>(null) }
+  var showSecurityInfo by remember { mutableStateOf(false) }
 
   val nativeArgon2Available = remember { Argon2idKeyDerivationEngine.isNativeArgon2Available() }
   val activeKdfLabel = if (nativeArgon2Available) "Argon2id" else "PBKDF2-SHA256"
@@ -132,28 +134,43 @@ fun SetupVaultScreen(
     ) {
       ShieldEmblemHeader(
         title = "Create Your Vault",
-        subtitle = "100% offline. Zero network permissions. Local AES-256-GCM + $activeKdfLabel encryption.",
+        subtitle = "Your passwords stay encrypted on this device.",
       )
 
-      Surface(
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-        shape = RoundedCornerShape(50),
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
       ) {
-        Row(
-          modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Surface(
+          color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+          shape = RoundedCornerShape(50),
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Icon(
+              imageVector = Icons.Default.WifiOff,
+              contentDescription = null,
+              modifier = Modifier.size(16.dp),
+              tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+              text = "Offline • $activeKdfLabel",
+              style = MaterialTheme.typography.labelMedium,
+              color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+          }
+        }
+        IconButton(
+          onClick = { showSecurityInfo = true },
+          modifier = Modifier.testTag("setup_security_info_button"),
         ) {
           Icon(
-            imageVector = Icons.Default.WifiOff,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-          )
-          Text(
-            text = "100% Offline • AES-256-GCM + $activeKdfLabel",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            imageVector = Icons.Outlined.Info,
+            contentDescription = "Offline security details",
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
       }
@@ -289,21 +306,28 @@ fun SetupVaultScreen(
                 color = MaterialTheme.colorScheme.onPrimary,
               )
               Spacer(modifier = Modifier.width(10.dp))
-              Text(uiState.busyMessage ?: "Initializing vault…")
+              Text(uiState.busyMessage ?: "Creating vault…")
             } else {
-              Text("Create Encrypted Vault")
+              Text("Create Vault")
             }
           }
         }
       }
 
       Text(
-        text = "Important: NullVault cannot recover a forgotten Master Password because nothing is stored in the cloud.",
+        text = "NullVault has no cloud recovery. If you forget your Master Password, your data cannot be recovered.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
       )
     }
+  }
+
+  if (showSecurityInfo) {
+    SecurityInfoDialog(
+      topic = SecurityInfoTopic.VAULT_SECURITY,
+      onDismiss = { showSecurityInfo = false },
+    )
   }
 }
 
@@ -355,8 +379,8 @@ fun LockVaultScreen(
       verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
       ShieldEmblemHeader(
-        title = "NullVault Locked",
-        subtitle = "Decrypt your local AES-256-GCM vault key to access your credentials.",
+        title = "Unlock NullVault",
+        subtitle = "Enter your Master Password to access your vault.",
       )
 
       AnimatedVisibility(visible = isTampered) {
@@ -377,12 +401,12 @@ fun LockVaultScreen(
             )
             Column(modifier = Modifier.weight(1f)) {
               Text(
-                text = "Header Integrity Mismatch",
+                text = "Vault Settings Reset",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.error,
               )
               Text(
-                text = "Security preferences did not match their Keystore HMAC tag. Unlock with your Master Password to restore safe defaults.",
+                text = "Stored security preferences failed verification. Unlock with your Master Password to restore defaults.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -409,7 +433,7 @@ fun LockVaultScreen(
             )
             Column(modifier = Modifier.weight(1f)) {
               Text(
-                text = "Fingerprint Key Invalidated",
+                text = "Biometrics Changed",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
               )
@@ -441,7 +465,7 @@ fun LockVaultScreen(
               tint = MaterialTheme.colorScheme.error,
             )
             Text(
-              text = "Too many failed attempts. Next unlock allowed in ${cooldownSeconds}s.",
+              text = "Too many failed attempts. Try again in ${cooldownSeconds}s.",
               style = MaterialTheme.typography.bodySmall.merge(NullVaultMonoTextStyle),
               color = MaterialTheme.colorScheme.error,
               modifier = Modifier.weight(1f),

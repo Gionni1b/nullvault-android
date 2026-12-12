@@ -35,7 +35,7 @@ data class KeystoreStatus(
 )
 
 class BiometricKeyInvalidatedException(
-  message: String = "Biometric credentials changed on this device. Unlock with your Master Password to re-enable fingerprint unlock.",
+  message: String = "Device biometrics changed. Unlock with your Master Password to re-enable fingerprint unlock.",
   cause: Throwable? = null,
 ) : Exception(message, cause)
 
@@ -64,7 +64,7 @@ class KeystoreBiometricManager {
           biometricAvailable = biometricReady,
           keyExists = false,
           keyInvalidated = false,
-          detailMessage = "Biometric key not yet provisioned. Enable Biometric Unlock to generate a hardware-bound AES-256 key.",
+          detailMessage = "Not enrolled. Enable Biometric Unlock to protect access with device hardware.",
         )
       }
 
@@ -73,15 +73,15 @@ class KeystoreBiometricManager {
       val detail =
         when {
           invalidated ->
-            "Key permanently invalidated because device biometrics changed. Master Password required to re-enroll."
+            "Biometrics changed on this device. Unlock with your Master Password to re-enable."
           level == HardwareSecurityLevel.STRONGBOX ->
-            "Hardware-backed inside StrongBox Secure Element (AES-256-GCM)."
+            "Hardware-backed (StrongBox Secure Element)."
           level == HardwareSecurityLevel.TEE ->
-            "Hardware-backed inside Trusted Execution Environment (TEE)."
+            "Hardware-backed (Trusted Execution Environment)."
           level == HardwareSecurityLevel.SOFTWARE ->
-            "Software-backed keystore (no dedicated secure hardware reported)."
+            "Software-backed (no secure hardware reported)."
           else ->
-            "Keystore hardware backing could not be determined."
+            "Hardware backing status unavailable."
         }
 
       KeystoreStatus(
@@ -97,7 +97,7 @@ class KeystoreBiometricManager {
         biometricAvailable = biometricReady,
         keyExists = false,
         keyInvalidated = false,
-        detailMessage = "Unable to inspect Keystore hardware status: ${e.message ?: "unknown error"}",
+        detailMessage = "Unable to check Keystore status: ${e.message ?: "unknown error"}",
       )
     }
   }

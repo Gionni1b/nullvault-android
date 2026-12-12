@@ -336,7 +336,7 @@ private fun AutofillUnlockScreen(
 
   fun launchBiometricPrompt(currentHeader: VaultHeaderState) {
     if (currentHeader.isIntegrityTampered) {
-      errorMessage = "Vault header integrity check failed. Unlock with Master Password."
+      errorMessage = "Vault settings check failed. Unlock with your Master Password."
       return
     }
     val bioWrapped = currentHeader.biometricWrappedVaultKey ?: return
@@ -368,14 +368,14 @@ private fun AutofillUnlockScreen(
       activity = activity,
       title =
         when {
-          mode == AutofillUnlockActivity.MODE_SAVE -> "Confirm Save to NullVault"
-          browseAllRequested -> "Browse All NullVault Entries"
-          else -> "Unlock NullVault Autofill"
+          mode == AutofillUnlockActivity.MODE_SAVE -> "Save to NullVault"
+          browseAllRequested -> "All Vault Entries"
+          else -> "Unlock NullVault"
         },
       subtitle =
         when {
           mode == AutofillUnlockActivity.MODE_SAVE -> saveMetadata?.target ?: "Saved Login"
-          browseAllRequested -> "Verify identity to list all vault credentials"
+          browseAllRequested -> "Verify to view all saved logins"
           else -> trustedReqDomain ?: parsedRequest?.packageName ?: "Autofill request"
         },
       negativeButtonText = "Use Master Password",
@@ -615,7 +615,7 @@ private fun AutofillUnlockScreen(
                 tint = MaterialTheme.colorScheme.error,
               )
               Text(
-                text = "Header integrity check failed. Enter Master Password to restore security state.",
+                text = "Vault settings check failed. Unlock with your Master Password to restore defaults.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
               )
@@ -657,7 +657,7 @@ private fun AutofillUnlockScreen(
                 val pickerSubtitle =
                   if (isSubdomain) {
                     val rootDomain = AutofillMatchingPolicy.normalizeDomain(entry.packageOrDomain) ?: entry.packageOrDomain
-                    "$baseUser • Subdomain match ($rootDomain)"
+                    "$baseUser • Subdomain ($rootDomain)"
                   } else {
                     baseUser
                   }
@@ -756,7 +756,7 @@ private fun AutofillUnlockScreen(
 
           val effectiveError =
             if (cooldownRemaining > 0) {
-              "Rate limit active. Try again in ${cooldownRemaining}s."
+              "Too many attempts. Try again in ${cooldownRemaining}s."
             } else {
               errorMessage
             }
@@ -771,7 +771,7 @@ private fun AutofillUnlockScreen(
           }
 
           Text(
-            text = "NullVault unlocks strictly for this single autofill request and wipes keys immediately after.",
+            text = "Unlocks only for this autofill request.",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

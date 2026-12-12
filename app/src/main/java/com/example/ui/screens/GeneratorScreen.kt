@@ -101,7 +101,7 @@ fun GeneratorScreen(
               style = MaterialTheme.typography.titleLarge,
             )
             Text(
-              text = "Backed by java.security.SecureRandom",
+              text = "Randomly generated on-device",
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -171,7 +171,7 @@ fun GeneratorScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
               ) {
                 Text(
-                  text = "${strength.level.label} Entropy",
+                  text = strength.level.label,
                   style = MaterialTheme.typography.labelMedium,
                   color = strengthColor,
                 )

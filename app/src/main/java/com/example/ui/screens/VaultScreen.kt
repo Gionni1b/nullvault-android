@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -66,7 +65,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -74,7 +72,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -118,8 +115,9 @@ fun VaultScreen(
               text = "NullVault",
               style = MaterialTheme.typography.titleLarge,
             )
+            val count = uiState.entries.size
             Text(
-              text = "${uiState.entries.size} encrypted credentials",
+              text = if (count == 1) "1 saved credential" else "$count saved credentials",
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -160,7 +158,7 @@ fun VaultScreen(
         OutlinedTextField(
           value = uiState.searchQuery,
           onValueChange = onSearchQueryChange,
-          placeholder = { Text("Search title, domain, package, or username…") },
+          placeholder = { Text("Search vault…") },
           leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null) },
           trailingIcon = {
             if (uiState.searchQuery.isNotEmpty()) {
@@ -378,7 +376,7 @@ private fun EmptyVaultState(isSearching: Boolean, onAddClick: () -> Unit) {
     }
     Spacer(modifier = Modifier.height(16.dp))
     Text(
-      text = if (isSearching) "No matching credentials" else "Your Vault is Empty",
+      text = if (isSearching) "No Results" else "No Passwords Yet",
       style = MaterialTheme.typography.titleLarge,
       fontWeight = FontWeight.SemiBold,
     )
@@ -386,9 +384,9 @@ private fun EmptyVaultState(isSearching: Boolean, onAddClick: () -> Unit) {
     Text(
       text =
         if (isSearching) {
-          "Try searching another service title, domain, package name, or username."
+          "Try a different name, website, or username."
         } else {
-          "Add your first login credential to encrypt it offline with AES-256-GCM."
+          "Save your first login to keep it locked offline on this device."
         },
       style = MaterialTheme.typography.bodyMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -579,7 +577,7 @@ private fun EntryDetailSheet(
         SecureDialogWindowEffect()
         Text("Delete Credential?")
       },
-      text = { Text("This encrypted entry will be permanently removed from your local vault.") },
+      text = { Text("Permanently delete this entry from your vault?") },
       confirmButton = {
         Button(
           onClick = {
@@ -691,7 +689,7 @@ private fun EntryEditorDialog(
             title = it
             error = null
           },
-          label = { Text("Title / Service") },
+          label = { Text("Name") },
           placeholder = { Text("e.g. GitHub") },
           singleLine = true,
           modifier = Modifier.fillMaxWidth().testTag("editor_title_input"),
@@ -699,7 +697,7 @@ private fun EntryEditorDialog(
         OutlinedTextField(
           value = packageOrDomain,
           onValueChange = { packageOrDomain = it },
-          label = { Text("App Package or Web Domain") },
+          label = { Text("Website or App Package") },
           placeholder = { Text("github.com or com.github.android") },
           singleLine = true,
           modifier = Modifier.fillMaxWidth().testTag("editor_domain_input"),
@@ -756,7 +754,7 @@ private fun EntryEditorDialog(
         OutlinedTextField(
           value = notes,
           onValueChange = { notes = it },
-          label = { Text("Short Notes (optional)") },
+          label = { Text("Notes (optional)") },
           maxLines = 3,
           modifier = Modifier.fillMaxWidth().testTag("editor_notes_input"),
         )
@@ -773,7 +771,7 @@ private fun EntryEditorDialog(
       Button(
         onClick = {
           if (title.isBlank() && packageOrDomain.isBlank()) {
-            error = "Enter a service title or package/domain."
+            error = "Enter a name, website, or app package."
           } else if (password.isEmpty()) {
             error = "Password cannot be empty."
           } else {
@@ -804,19 +802,4 @@ private fun EntryEditorDialog(
       }
     },
   )
-}
-
-@Composable
-private fun SecureDialogWindowEffect() {
-  val view = LocalView.current
-  DisposableEffect(view) {
-    view.rootView.filterTouchesWhenObscured = true
-    val window = (view.parent as? DialogWindowProvider)?.window
-    window?.setFlags(
-      WindowManager.LayoutParams.FLAG_SECURE,
-      WindowManager.LayoutParams.FLAG_SECURE,
-    )
-    window?.decorView?.filterTouchesWhenObscured = true
-    onDispose {}
-  }
 }

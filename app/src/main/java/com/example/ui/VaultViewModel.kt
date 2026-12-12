@@ -58,7 +58,7 @@ data class VaultUiState(
       biometricAvailable = false,
       keyExists = false,
       keyInvalidated = false,
-      detailMessage = "Checking Keystore hardware…",
+      detailMessage = "Checking device hardware…",
     ),
   val isAutofillServiceEnabled: Boolean = false,
   val generatorOptions: PasswordOptions = PasswordOptions(),
@@ -93,7 +93,7 @@ private data class LocalTransientState(
       biometricAvailable = false,
       keyExists = false,
       keyInvalidated = false,
-      detailMessage = "Checking Keystore hardware…",
+      detailMessage = "Checking device hardware…",
     ),
   val isAutofillServiceEnabled: Boolean = false,
   val generatorOptions: PasswordOptions = PasswordOptions(),
@@ -228,7 +228,7 @@ class VaultViewModel(
   fun createVault(masterPassword: CharArray) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Deriving master key…", authError = null)
+        it.copy(isBusy = true, busyMessage = "Creating vault…", authError = null)
       }
       val result = repo.createVault(masterPassword)
       transientState.update { state ->
@@ -244,7 +244,7 @@ class VaultViewModel(
   fun unlockWithMasterPassword(masterPassword: CharArray) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Deriving key & verifying GCM tag…", authError = null)
+        it.copy(isBusy = true, busyMessage = "Unlocking…", authError = null)
       }
       val result = repo.unlockWithMasterPassword(masterPassword)
       transientState.update { state ->
@@ -274,7 +274,7 @@ class VaultViewModel(
   fun unlockWithBiometricCipher(cipher: Cipher) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Decrypting VaultKey…", authError = null)
+        it.copy(isBusy = true, busyMessage = "Unlocking…", authError = null)
       }
       val result = repo.unlockWithBiometricCipher(cipher)
       transientState.update { state ->
@@ -301,7 +301,7 @@ class VaultViewModel(
       transientState.update {
         it.copy(
           biometricInvalidatedNotice =
-            "Biometric credentials changed on this device. Unlock with your Master Password and re-enable fingerprint unlock in Settings.",
+            "Device biometrics changed. Unlock with your Master Password to re-enable fingerprint unlock.",
         )
       }
     }
@@ -339,14 +339,14 @@ class VaultViewModel(
   ) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Re-wrapping VaultKey with new KEK…")
+        it.copy(isBusy = true, busyMessage = "Updating password…")
       }
       val result = repo.changeMasterPassword(currentPassword, newPassword)
       transientState.update { it.copy(isBusy = false, busyMessage = null) }
       when (result) {
         UnlockResult.Success -> {
           transientState.update {
-            it.copy(statusMessage = "Master Password updated (VaultKey re-wrapped).")
+            it.copy(statusMessage = "Master Password updated.")
           }
           onDone(true, null)
         }
@@ -481,7 +481,7 @@ class VaultViewModel(
   fun inspectCsvImportUri(context: Context, uri: Uri) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Reading CSV file…", statusMessage = null)
+        it.copy(isBusy = true, busyMessage = "Reading CSV…", statusMessage = null)
       }
       val previewResult =
         runCatching {
@@ -533,7 +533,7 @@ class VaultViewModel(
       transientState.update {
         it.copy(
           isBusy = true,
-          busyMessage = "Encrypting imported credentials…",
+          busyMessage = "Importing credentials…",
           csvImportPreview = null,
         )
       }
@@ -546,13 +546,13 @@ class VaultViewModel(
             result.fold(
               onSuccess = { summary ->
                 buildString {
-                  append("CSV import: ${summary.importedNewCount} added")
+                  append("Imported ${summary.importedNewCount} new")
                   if (summary.overwrittenCount > 0) append(", ${summary.overwrittenCount} updated")
                   if (summary.mergedDuplicatesCount > 0) {
-                    append(", ${summary.mergedDuplicatesCount} CSV duplicate(s) merged")
+                    append(", ${summary.mergedDuplicatesCount} merged")
                   }
                   if (summary.skippedDuplicatesCount > 0) {
-                    append(", ${summary.skippedDuplicatesCount} duplicates skipped")
+                    append(", ${summary.skippedDuplicatesCount} skipped")
                   }
                   if (summary.skippedInvalidCount > 0) {
                     append(", ${summary.skippedInvalidCount} invalid skipped")
@@ -589,7 +589,7 @@ class VaultViewModel(
   fun verifyCsvExportWithPassword(passwordChars: CharArray) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Verifying Master Password…", csvExportError = null)
+        it.copy(isBusy = true, busyMessage = "Verifying…", csvExportError = null)
       }
       val result = repo.verifyMasterPasswordForReauth(passwordChars)
       transientState.update { state ->
@@ -627,7 +627,7 @@ class VaultViewModel(
   fun verifyCsvExportWithBiometric(cipher: Cipher) {
     viewModelScope.launch {
       transientState.update {
-        it.copy(isBusy = true, busyMessage = "Verifying identity…", csvExportError = null)
+        it.copy(isBusy = true, busyMessage = "Verifying…", csvExportError = null)
       }
       val result = repo.withEphemeralVaultKeyFromBiometric(cipher) { true }
       transientState.update { state ->
@@ -671,7 +671,7 @@ class VaultViewModel(
       transientState.update {
         it.copy(
           isBusy = true,
-          busyMessage = "Writing Chrome/Brave CSV…",
+          busyMessage = "Exporting CSV…",
           csvExportPhase = CsvExportPhase.IDLE,
         )
       }
@@ -691,7 +691,7 @@ class VaultViewModel(
           csvExportPhase = CsvExportPhase.IDLE,
           statusMessage =
             exportResult.fold(
-              onSuccess = { count -> "Exported $count credential(s) to plaintext CSV." },
+              onSuccess = { count -> "Exported $count credential(s) to CSV." },
               onFailure = { it.message ?: "CSV export failed." },
             ),
         )
